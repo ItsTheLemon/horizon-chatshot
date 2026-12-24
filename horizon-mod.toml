@@ -1,0 +1,57 @@
+id = "chatshot"
+name = "ChatShot"
+version = "1.0.11"
+authors = ["DeDiamondPro (original)", "ItsTheLemon (Horizon port)"]
+license = "LGPL-3.0"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+# YACL's textures and font (LGPL-3.0, src/yacl).
+namespaces = ["chatshot_yacl"]
+description = "Copy a chat message as text, or as a picture that looks just like the chat. Unofficial Horizon port of ChatShot by DeDiamondPro, https://github.com/DeDiamondPro/ChatShot."
+credits = "Original mod: ChatShot by DeDiamondPro, https://modrinth.com/mod/chatshot"
+homepage = "https://github.com/ItsTheLemon/horizon-chatshot"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# `MinecraftClientMixin.onTick`
+
+# `ChatScreenMixin.onDraw`
+[[native.mixin]]
+id = "chat_screen"
+target = "horizon_client::game::chat::Game<'_>::draw_chat_screen"
+kind = "BEFORE_CALL"
+selector = "self.draw_screen_phase"
+ordinal = 2
+require = 3
+helper = "src/mixins/chat_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+]
+
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and back to the Mods page.
+
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+]
