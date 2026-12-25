@@ -8,7 +8,7 @@ A port of the Fabric mod [ChatShot](https://modrinth.com/mod/chatshot) by **DeDi
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The chat with the button for the whole chat at the bottom right](screenshots/chat.jpg)
+![Point at a message to copy it, or take a picture of the whole chat](screenshots/copy.gif)
 
 ## Download
 
@@ -45,6 +45,16 @@ With ChatShot you open chat, point at a message and a small copy button shows up
 3. Click it to copy the text, or hold Shift and click to make a picture.
 4. Paste the result, or look in the `screenshots/chat` folder for the picture.
 5. To change what the clicks do, open **Options > Mods > ChatShot > Config**.
+
+## Screenshots
+
+Taken in game with this port, on Minecraft 26.4.1.
+
+![The copy button and what it does](screenshots/button.jpg)
+*The copy button and what it does*
+
+![The button for the whole chat at the bottom right](screenshots/chat.jpg)
+*The button for the whole chat at the bottom right*
 
 ## Settings
 
